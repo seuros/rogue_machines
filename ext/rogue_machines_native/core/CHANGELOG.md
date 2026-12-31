@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.5.1](https://github.com/seuros/rogue_machines/compare/rogue-machines-v0.5.0...rogue-machines-v0.5.1) (2026-12-31)
+
+
+### Bug Fixes
+
+* **deps:** require magnus 0.10 and matryona-machines 0.8 ([e30c033](https://github.com/seuros/rogue_machines/commit/e30c033661b825f9f7274d996633fc7b8e6292c7))
+
 ## [0.5.0](https://github.com/seuros/rogue_machines/compare/rogue-machines-v0.4.0...rogue-machines-v0.5.0) (2026-11-16)
 
 
