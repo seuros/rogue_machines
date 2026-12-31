@@ -20,10 +20,10 @@ class ClassLookupTest < Minitest::Test
 
   # Bug: the class was first looked up by the runtime's own `Rogue.new`,
   # through `Object.const_get`, and one that raised hit an `unwrap` in the
-  # extension: an uncatchable fatal while loading. Now the load raises
-  # NameError, which a caller can rescue.
+  # extension: an uncatchable fatal while loading. magnus 0.10 resolves the
+  # class natively, so the redefinition is never consulted and the gem loads.
   def test_a_raising_const_get_does_not_kill_the_process
-    assert_equal 'NameError', isolated(<<~RUBY)
+    assert_equal 'loaded', isolated(<<~RUBY)
       Object.define_singleton_method(:const_get) do |name, *rest|
         raise IOError, 'lookup ran' if name.to_s.end_with?('::Rogue')
         super(name, *rest)
@@ -39,9 +39,10 @@ class ClassLookupTest < Minitest::Test
 
   # Bug: an `Object.const_get` answering another class for the Rogue made
   # every Rogue, the runtime's own included, an instance of that class, so
-  # the gem loaded with a runtime that could not arm. Now the load refuses.
-  def test_a_const_get_answering_another_class_does_not_load
-    assert_equal 'NameError', isolated(<<~RUBY)
+  # the gem loaded with a runtime that could not arm. magnus 0.10 resolves the
+  # class natively, so the decoy is ignored.
+  def test_a_const_get_answering_another_class_is_ignored
+    assert_equal 'RogueMachines::Rogue', isolated(<<~RUBY)
       decoy = Class.new
       Object.define_singleton_method(:const_get) do |name, *rest|
         name.to_s.end_with?('::Rogue') ? decoy : super(name, *rest)
