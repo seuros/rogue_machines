@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.5.1](https://github.com/seuros/rogue_machines/compare/rogue_machines/v0.5.0...rogue_machines/v0.5.1) (2026-12-31)
+
+
+### Bug Fixes
+
+* **deps:** raise the deadline_machines floor to 0.2.3 ([2c9df9c](https://github.com/seuros/rogue_machines/commit/2c9df9c7c18b468838c40fac280d320d2211b303))
+* **deps:** require magnus 0.10 and matryona-machines 0.8 ([e30c033](https://github.com/seuros/rogue_machines/commit/e30c033661b825f9f7274d996633fc7b8e6292c7))
+
 ## [0.5.0](https://github.com/seuros/rogue_machines/compare/rogue_machines/v0.4.0...rogue_machines/v0.5.0) (2026-11-16)
 
 
